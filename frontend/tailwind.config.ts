@@ -39,6 +39,9 @@ const config: Config = {
           900: "#242B32",
         },
       },
+      screens: {
+        xs: "480px",
+      },
       fontFamily: {
         sans: [
           "Inter",

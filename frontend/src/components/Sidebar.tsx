@@ -18,18 +18,18 @@ export function Sidebar({ onCloseMobile }: SidebarProps) {
   ];
 
   return (
-    <aside className="w-56 bg-[#EFE8DD]/40 border-r border-[#303841]/10 flex flex-col h-full min-h-screen shrink-0 select-none">
-      {/* Brand */}
-      <div className="h-14 px-5 border-b border-[#303841]/10 flex items-center justify-between">
+    <aside className="w-full md:w-56 bg-[#EFE8DD]/40 border-r border-[#303841]/10 flex flex-col h-full min-h-screen shrink-0 select-none">
+      {/* Brand & Mobile Close Button */}
+      <div className="h-14 px-4 sm:px-5 border-b border-[#303841]/10 flex items-center justify-between">
         <Link
           href="/"
           onClick={onCloseMobile}
           className="flex items-center gap-2 text-[#303841] hover:opacity-90 transition-opacity"
         >
-          <div className="w-6 h-6 rounded bg-[#FF5722] flex items-center justify-center text-white">
+          <div className="w-6 h-6 rounded bg-[#FF5722] flex items-center justify-center text-white shrink-0">
             <Bell className="w-3.5 h-3.5 stroke-[2.5]" />
           </div>
-          <span className="font-semibold text-sm tracking-tight text-[#303841]">
+          <span className="font-semibold text-sm tracking-tight text-[#303841] whitespace-nowrap">
             Notify Admin
           </span>
         </Link>
@@ -37,8 +37,8 @@ export function Sidebar({ onCloseMobile }: SidebarProps) {
         {onCloseMobile && (
           <button
             onClick={onCloseMobile}
-            className="md:hidden text-[#303841]/60 hover:text-[#303841] p-1"
-            title="Close menu"
+            aria-label="Close navigation menu"
+            className="md:hidden text-[#303841]/60 hover:text-[#303841] hover:bg-[#EFE8DD] min-w-[40px] min-h-[40px] flex items-center justify-center -mr-1 rounded-md transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -60,7 +60,7 @@ export function Sidebar({ onCloseMobile }: SidebarProps) {
               key={item.name}
               href={item.href}
               onClick={onCloseMobile}
-              className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-xs transition-colors ${
+              className={`flex items-center gap-2.5 px-3 py-2.5 min-h-[42px] rounded-md text-xs transition-colors ${
                 isActive
                   ? "bg-[#303841] text-white font-medium"
                   : "text-[#303841]/80 hover:text-[#303841] hover:bg-[#EFE8DD] font-normal"
