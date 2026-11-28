@@ -79,19 +79,7 @@ export function Sidebar({ onCloseMobile }: SidebarProps) {
       </div>
 
       {/* Sidebar Footer */}
-      <div className="p-3 border-t border-[#303841]/10 space-y-2 text-xs">
-        <div className="p-2.5 rounded border border-[#303841]/10 bg-white/60">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-medium text-[#303841]">
-              Backend Engine
-            </span>
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-          </div>
-          <p className="text-[10px] text-[#303841]/60 mt-0.5">
-            Python OOP Polymorphism
-          </p>
-        </div>
-
+      <div className="p-3 border-t border-[#303841]/10 text-xs">
         <div className="text-[11px] text-[#303841]/50 px-2 py-1">
           Simulated Notification System
         </div>

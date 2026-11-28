@@ -5,6 +5,12 @@ export const metadata: Metadata = {
   title: "Notify — Admin Notification Management System",
   description:
     "Simulated multi-channel notification dashboard demonstrating Python OOP inheritance and polymorphism",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "32x32" },
+    ],
+  },
 };
 
 export default function RootLayout({

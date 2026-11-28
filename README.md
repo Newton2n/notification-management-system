@@ -422,7 +422,6 @@ npm start
 To demonstrate the OOP inheritance and polymorphic delivery engine:
 
 1. **Open the Dashboard (`http://localhost:3000`):**
-   - Check the top header for the live **"FastAPI Connected"** badge.
    - Observe the 4 KPI cards and recipient table.
 2. **Review Channel Credentials in Directory:**
    - Notice that **Karim Chowdhury** has Email, Phone, and Push, but *no WhatsApp*.
