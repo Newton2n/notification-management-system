@@ -1,123 +1,63 @@
-# Notify — Enterprise Notification Management System
+# Notify — Admin Notification Management System
 
-> **A Modular FastAPI (Python) & Next.js (TypeScript) Admin Application**  
-> Demonstrating **Object-Oriented Programming (OOP) Inheritance**, **Constructor Chaining (`super()`)**, **Method Overriding**, and **Polymorphic Dispatch** across simulated multi-channel notification pipelines.
+> **A Practical Demonstration of Object-Oriented Programming (OOP) Inheritance in Python & FastAPI with a Next.js Admin Interface**
 
 ---
 
 ## 1. Project Overview
 
-**Notify** is a simulated multi-channel notification platform where an administrator can manage registered recipients, filter targets by available communication channels, and manually dispatch simulated notifications across four channels:
+**Notify** is a full-stack admin application designed to demonstrate how **Inheritance in Object-Oriented Programming (OOP)** is applied to solve a real-world software engineering problem: managing and dispatching notifications across multiple distinct delivery channels.
 
-1. **Email**
-2. **SMS**
-3. **WhatsApp**
-4. **Push Notification**
-
-The application is engineered as two decoupled projects communicating over REST APIs:
-- **Backend:** Python + FastAPI + Pydantic + Uvicorn, structured using a modular architecture familiar to Express.js developers.
-- **Frontend:** Next.js 14 (App Router) + TypeScript + Tailwind CSS, organized into an efficient, **two-page minimal admin dashboard** using a Swiss-inspired palette (`#EFE8DD`, `#FF5722`, `#303841`).
+The project is built as two completely separate applications communicating through a REST API:
+- **Backend:** Python + FastAPI + Pydantic + Uvicorn, organized with an Express.js-familiar module structure (`config/`, `data/`, `models/`, `schemas/`, `notifications/`, `services/`, `routes/`, `main.py`).
+- **Frontend:** Next.js 14 (App Router) + TypeScript + Tailwind CSS, organized into an efficient, fully responsive two-page admin dashboard using a clean color system (`#EFE8DD` Warm Cream, `#FF5722` Deep Orange, `#303841` Charcoal Slate, `#FAF7F2` Canvas).
 
 > [!NOTE]  
-> **Simulation Boundary:** In accordance with the system specification, this is a simulated notification platform. The HTTP APIs, data pipelines, validation algorithms, and delivery receipts are 100% operational, but no external SMS gateways, SMTP servers, or Apple/Firebase push services are contacted.
+> **Simulation Boundary:** This is an educational and architectural simulation. The HTTP API endpoints, data models, validation logic, inheritance hierarchy, and delivery receipts are fully functional, but no actual external emails, SMS gateways, WhatsApp APIs, or push notification servers are contacted.
 
 ---
 
-## 2. Present Project Structure
+## 2. Main Features
 
-```
-notification-management-system/
-│
-├── backend/                              # Python FastAPI Application
-│   ├── app/
-│   │   ├── config/
-│   │   │   └── settings.py               # App configuration & CORS settings
-│   │   ├── data/
-│   │   │   └── users.py                  # In-memory mock database of 14 demo recipients
-│   │   ├── models/
-│   │   │   └── notification.py           # NotificationRecord in-memory data model
-│   │   ├── schemas/
-│   │   │   └── notification_schema.py    # Pydantic request & response validation schemas
-│   │   ├── notifications/                # OOP Notification Inheritance Hierarchy
-│   │   │   ├── base_notification.py      # BaseNotification parent class
-│   │   │   ├── email_notification.py     # EmailNotification subclass
-│   │   │   ├── sms_notification.py       # SMSNotification subclass
-│   │   │   ├── whatsapp_notification.py  # WhatsAppNotification subclass
-│   │   │   └── push_notification.py      # PushNotification subclass
-│   │   ├── services/
-│   │   │   └── notification_service.py   # Business logic & polymorphic delivery coordinator
-│   │   ├── routes/
-│   │   │   ├── user_routes.py            # User endpoints (/api/v1/users)
-│   │   │   └── notification_routes.py    # Notification & stats endpoints (/api/v1/notifications)
-│   │   ├── main.py                       # FastAPI entrypoint (app assembly & route mounting)
-│   │   └── __init__.py
-│   ├── .env.example                      # Backend environment variable template
-│   ├── .gitignore                        # Git ignore rules for backend
-│   ├── requirements.txt                  # Python dependencies (fastapi, pydantic, uvicorn)
-│   ├── run.py                            # Local Uvicorn runner script
-│   └── README.md                         # Dedicated backend documentation
-│
-├── frontend/                             # Next.js Application (App Router, TypeScript)
-│   ├── src/
-│   │   ├── app/
-│   │   │   ├── page.tsx                  # Page 1: Dashboard (KPIs, Searchable Table, Recent Logs)
-│   │   │   ├── compose/
-│   │   │   │   └── page.tsx              # Page 2: Compose Notification & On-Page Delivery Results
-│   │   │   ├── layout.tsx                # Minimal application root shell
-│   │   │   └── globals.css               # Design tokens (#EFE8DD, #FF5722, #303841)
-│   │   ├── components/                   # Reusable UI components
-│   │   │   ├── DashboardLayout.tsx       # Responsive shell with desktop sidebar & mobile drawer
-│   │   │   ├── Sidebar.tsx               # Two-page navigation (Dashboard & Compose)
-│   │   │   ├── Header.tsx                # Status indicator, breadcrumb, and quick action
-│   │   │   ├── StatusBadge.tsx           # Subtle status badge (Delivered, Failed, Partial)
-│   │   │   ├── ChannelIcon.tsx           # Outline Lucide icons for Email, SMS, WhatsApp, Push
-│   │   │   ├── StatCard.tsx              # Compact metric KPI card
-│   │   │   ├── SearchInput.tsx           # Real-time search field
-│   │   │   ├── NotificationPreview.tsx   # Simulated device preview card
-│   │   │   ├── ConfirmationDialog.tsx    # Modal confirmation dialog
-│   │   │   ├── DeliveryResultTable.tsx   # Detailed delivery breakdown table
-│   │   │   ├── EmptyState.tsx            # Minimalist empty state
-│   │   │   └── Modal.tsx                 # Base accessible modal
-│   │   ├── lib/
-│   │   │   └── api.ts                    # Centralized typed fetch client for FastAPI
-│   │   └── types/
-│   │       └── index.ts                  # Shared TypeScript interfaces
-│   ├── .env.example                      # Frontend environment variable template
-│   ├── .gitignore                        # Git ignore rules for frontend
-│   ├── package.json
-│   ├── tsconfig.json
-│   ├── tailwind.config.ts
-│   ├── postcss.config.mjs
-│   └── next.config.mjs
-│
-├── .gitignore                            # Root monorepo Git exclusion rules
-└── README.md                             # Main project documentation
-```
+- **Sample User Management:** An in-memory directory of 14 realistic demo recipients, each configured with different available contact credentials (email addresses, mobile numbers, WhatsApp numbers, device push tokens).
+- **Multiple Notification Channels:**
+  - **Email:** Validates recipient email address format (`@` and `.`).
+  - **SMS:** Validates international mobile phone digits.
+  - **WhatsApp:** Validates registered WhatsApp contact numbers.
+  - **Push Notification:** Validates mobile device push tokens.
+- **Audience Selection:** Target all users or select individual recipients from the directory using checkboxes and "Select All" controls.
+- **Notification Composition:** Compose messages with real-time character counters, channel selection, and audience confirmation.
+- **Simulated Delivery Results:** Immediate on-page receipts detailing total recipients, successful deliveries, failures, and per-recipient failure explanations (e.g. missing credentials or invalid formats).
+- **In-Memory Audit Log:** Tracks and displays historical notification batches processed during the backend session.
 
 ---
 
-## 3. Backend Architecture & OOP Implementation
+## 3. Core OOP Concept: Inheritance
 
-The backend is organized with an Express.js-familiar module structure, keeping route handlers thin and separating data models, validation schemas, notification classes, and service orchestration.
+The primary architectural focus of this project is **Inheritance**. Rather than creating isolated, repetitive functions for each notification channel, the system organizes channel behaviors into a structured class hierarchy.
 
-### Express.js vs. FastAPI Architecture Comparison
+### What is Inheritance?
 
-| Express.js Equivalent | FastAPI Backend Module | Role in Notify |
-| :--- | :--- | :--- |
-| `config/default.js` | [`app/config/settings.py`](file:///d:/webDev/python/admin-notification/backend/app/config/settings.py) | Application settings, CORS origins, and API prefix |
-| `mockDb/users.js` | [`app/data/users.py`](file:///d:/webDev/python/admin-notification/backend/app/data/users.py) | 14 demo recipients with contact details |
-| `models/Notification.js` | [`app/models/notification.py`](file:///d:/webDev/python/admin-notification/backend/app/models/notification.py) | In-memory `NotificationRecord` data model |
-| `validators/` (Joi / Zod) | [`app/schemas/notification_schema.py`](file:///d:/webDev/python/admin-notification/backend/app/schemas/notification_schema.py) | Pydantic request/response validation |
-| Base ES6 Class | [`app/notifications/base_notification.py`](file:///d:/webDev/python/admin-notification/backend/app/notifications/base_notification.py) | Parent class with shared notification state |
-| Subclasses (`extends`) | [`app/notifications/*_notification.py`](file:///d:/webDev/python/admin-notification/backend/app/notifications/) | Channel-specific subclasses with overridden methods |
-| `services/notificationService.js` | [`app/services/notification_service.py`](file:///d:/webDev/python/admin-notification/backend/app/services/notification_service.py) | Business logic & polymorphic delivery coordinator |
-| `routes/users.js` | [`app/routes/user_routes.py`](file:///d:/webDev/python/admin-notification/backend/app/routes/user_routes.py) | Route handlers for `/api/v1/users` |
-| `routes/notifications.js` | [`app/routes/notification_routes.py`](file:///d:/webDev/python/admin-notification/backend/app/routes/notification_routes.py) | Route handlers for `/api/v1/notifications` |
-| `app.js` / `server.js` | [`app/main.py`](file:///d:/webDev/python/admin-notification/backend/app/main.py) | Root app initialization, CORS, and router assembly |
+In Object-Oriented Programming, **Inheritance** allows a child class (*subclass*) to inherit attributes and methods from a parent class (*superclass*). The child class can:
+1. **Reuse** all parent attributes and methods without rewriting them.
+2. **Extend** the parent class by adding channel-specific attributes.
+3. **Override** specific parent methods to implement specialized channel behavior.
 
 ---
 
-### Class Hierarchy & OOP Design
+### Why a Parent Class (`BaseNotification`) is Useful
+
+Without inheritance, each notification channel (`Email`, `SMS`, `WhatsApp`, `Push`) would duplicate:
+- Initializing common data (`recipient`, `message`, `title`, `notification_id`, `created_at`, `status`).
+- Checking basic recipient validity (ensuring recipient is a dictionary with a valid `id`).
+- Message formatting logic.
+- Building the delivery result payload.
+
+By introducing [`BaseNotification`](file:///d:/webDev/python/admin-notification/backend/app/notifications/base_notification.py), common properties and behaviors are defined in **one central place**. Subclasses inherit this logic automatically, adhering to the **DRY (Don't Repeat Yourself)** principle.
+
+---
+
+### Class Hierarchy
 
 ```mermaid
 classDiagram
@@ -130,6 +70,7 @@ classDiagram
         +str created_at
         +str delivery_message
         +str channel
+        +__post_init__() void
         +validate_recipient() tuple[bool, str]
         +format_message() str
         +send() dict
@@ -137,224 +78,389 @@ classDiagram
     }
 
     class EmailNotification {
+        +__post_init__() void
         +validate_recipient() tuple[bool, str]
         +send() dict
     }
 
     class SMSNotification {
+        +__post_init__() void
         +validate_recipient() tuple[bool, str]
         +send() dict
     }
 
     class WhatsAppNotification {
+        +__post_init__() void
         +validate_recipient() tuple[bool, str]
         +send() dict
     }
 
     class PushNotification {
+        +__post_init__() void
         +validate_recipient() tuple[bool, str]
         +send() dict
     }
 
-    BaseNotification <|-- EmailNotification : Inherits
-    BaseNotification <|-- SMSNotification : Inherits
-    BaseNotification <|-- WhatsAppNotification : Inherits
-    BaseNotification <|-- PushNotification : Inherits
+    BaseNotification <|-- EmailNotification : Inherits from
+    BaseNotification <|-- SMSNotification : Inherits from
+    BaseNotification <|-- WhatsAppNotification : Inherits from
+    BaseNotification <|-- PushNotification : Inherits from
 ```
 
-#### 1. Inheritance & Code Reuse (`BaseNotification`)
-Common attributes (`recipient`, `message`, `title`, `notification_id`, `status`, `created_at`, `delivery_message`, `channel`) and methods (`validate_recipient()`, `format_message()`, `get_result()`) are defined once in the parent class.
-- `send()` in `BaseNotification` raises `NotImplementedError("Subclasses must implement their own send() method.")`, enforcing that every child class provides its own channel delivery behavior without requiring abstract base classes.
-- `get_result()` provides a standardized dictionary output (`{"user_id": ..., "user_name": ..., "status": ..., "message": ...}`) reused by all channels.
+---
 
-#### 2. Constructor Inheritance (`super().__init__()`)
-Each child class calls `super().__post_init__()` (or `super().__init__()`) to initialize parent attributes before defining channel-specific identities:
+### How Child Classes Inherit and Specialize
+
+#### 1. Inheriting Common Attributes
+The parent class defines shared notification state:
 ```python
+@dataclass
+class BaseNotification:
+    recipient: dict[str, Any]
+    message: str
+    title: str = ""
+    notification_id: str | None = None
+    status: str = field(init=False, default="pending")
+    created_at: str = field(init=False)
+    delivery_message: str = field(init=False, default="")
+    channel: str = field(init=False, default="base")
+```
+Every subclass automatically receives all of these attributes upon instantiation without defining them again.
+
+#### 2. Constructor & Post-Init Inheritance (`super()`)
+Subclasses call `super().__post_init__()` to execute the parent's initialization logic (trimming whitespace, generating unique notification IDs, stamping timestamps) before setting channel-specific attributes:
+
+```python
+@dataclass
 class EmailNotification(BaseNotification):
     def __post_init__(self) -> None:
-        super().__post_init__()
-        self.channel = "email"
+        super().__post_init__()    # Executes parent BaseNotification setup
+        self.channel = "email"     # Specializes channel identity
 ```
 
-#### 3. Method Overriding
-Each subclass overrides:
-- `validate_recipient()`: Calls `super().validate_recipient()` first (Code Reuse), then verifies channel credentials:
-  - **Email:** Verifies `@` and `.` presence.
-  - **SMS:** Verifies phone number digits.
-  - **WhatsApp:** Verifies WhatsApp account availability.
-  - **Push:** Verifies non-empty device push token.
-- `send()`: Executes channel delivery simulation, sets `self.status` to `"delivered"` or `"failed"`, writes the execution message, and calls the inherited `self.get_result()`.
+#### 3. Method Overriding: `validate_recipient()`
+`BaseNotification` provides a baseline validation check verifying that recipient data exists and contains an `id`. Subclasses **override** `validate_recipient()` to:
+1. Call `super().validate_recipient()` first to perform shared baseline checks.
+2. Execute channel-specific credential validation.
 
-#### 4. Polymorphic Dispatch (`NotificationService`)
-In [`app/services/notification_service.py`](file:///d:/webDev/python/admin-notification/backend/app/services/notification_service.py), the service dispatches notifications uniformly:
 ```python
-for user in recipients:
-    # 1. Instantiate the appropriate child class dynamically
-    notification: BaseNotification = self.create_notification(
-        channel=channel, recipient=user, message=message, title=title, batch_id=batch_id
-    )
+class EmailNotification(BaseNotification):
+    def validate_recipient(self) -> tuple[bool, str]:
+        # 1. Reuse parent validation
+        is_valid, err = super().validate_recipient()
+        if not is_valid:
+            return False, err
 
-    # 2. Polymorphic execution: Calls the overridden send() method directly
-    # No conditional if/else branching for channel delivery rules!
-    result = notification.send()
-    delivery_results.append(result)
+        # 2. Add email-specific validation
+        email = self.recipient.get("email")
+        if not email:
+            return False, "Recipient does not have an email address."
+        if "@" not in email or "." not in email:
+            return False, f"Invalid email address format: '{email}'."
+
+        return True, ""
+```
+
+#### 4. Method Overriding: `send()`
+In `BaseNotification`, `send()` defines the expected delivery interface and raises `NotImplementedError` to enforce that subclasses supply concrete behavior:
+
+```python
+class BaseNotification:
+    def send(self) -> dict[str, Any]:
+        raise NotImplementedError("Subclasses must implement their own send() method.")
+```
+
+Each subclass overrides `send()` with simulated channel delivery rules:
+
+```python
+class SMSNotification(BaseNotification):
+    def send(self) -> dict[str, Any]:
+        is_valid, reason = self.validate_recipient()
+        if not is_valid:
+            self.status = "failed"
+            self.delivery_message = reason
+        else:
+            phone = self.recipient.get("phone")
+            self.status = "delivered"
+            self.delivery_message = f"Simulated SMS delivery successful to {phone}."
+
+        # Reuses inherited get_result() method from BaseNotification
+        return self.get_result()
+```
+
+#### 5. Code Reuse: `get_result()` and `format_message()`
+The `get_result()` method is implemented once in `BaseNotification` and reused directly by all child classes:
+```python
+def get_result(self) -> dict[str, Any]:
+    return {
+        "user_id": self.recipient.get("id"),
+        "user_name": self.recipient.get("name", "Unknown"),
+        "status": self.status,
+        "message": self.delivery_message,
+    }
+```
+No subclass needs to re-implement result serialization.
+
+---
+
+## 4. Application Architecture
+
+The application separates client presentation from backend processing:
+- **Frontend Client (Next.js):** Consumes REST API endpoints, handles search/selection states, and displays delivery results and logs.
+- **Backend Service (FastAPI):** Exposes typed REST endpoints, resolves recipient cohorts, instantiates child notification classes through an Express.js-familiar service layer, and maintains in-memory execution records.
+
+```
+┌─────────────────────────────────┐
+│     Next.js Frontend (Port 3000)│
+│  - Dashboard (/)                │
+│  - Compose (/compose)           │
+└───────────────┬─────────────────┘
+                │ HTTP REST Requests (JSON)
+                ▼
+┌─────────────────────────────────┐
+│     FastAPI Backend (Port 8000) │
+│  - /api/v1/users                │
+│  - /api/v1/dashboard/stats      │
+│  - /api/v1/notifications/send   │
+└───────────────┬─────────────────┘
+                │
+                ▼
+┌────────────────────────────────────────────────────────┐
+│     NotificationService (app/services/)                │
+│  - Instantiates child notification classes             │
+│  - Calls .send() uniformly on each inherited instance  │
+└───────────────┬────────────────────────────────────────┘
+                │
+                ├──> EmailNotification    (inherits BaseNotification)
+                ├──> SMSNotification      (inherits BaseNotification)
+                ├──> WhatsAppNotification (inherits BaseNotification)
+                └──> PushNotification     (inherits BaseNotification)
 ```
 
 ---
 
-## 4. Frontend Architecture & Design System
+## 5. Present Project Structure
 
-The frontend provides an intuitive two-page admin experience built with Next.js App Router, TypeScript, and Tailwind CSS.
-
-### Design System & Color Palette
-- **Warm Cream (`#EFE8DD`):** Table header backgrounds, subtle container surfaces, and badge accents.
-- **Deep Orange (`#FF5722`):** Primary action buttons (*"Compose Notification"*, *"Send Notification"*), active selections, and focal accents.
-- **Charcoal Slate (`#303841`):** High-contrast typography, structural headers, active sidebar states, and 1px borders.
-- **Warm Canvas (`#FAF7F2`):** Clean, non-glare background canvas.
+```
+notification-management-system/
+│
+├── backend/                              # FastAPI Python Backend
+│   ├── app/
+│   │   ├── config/
+│   │   │   └── settings.py               # Application settings, API prefix, CORS configuration
+│   │   ├── data/
+│   │   │   └── users.py                  # In-memory mock database of 14 demo recipients
+│   │   ├── models/
+│   │   │   └── notification.py           # NotificationRecord in-memory data model
+│   │   ├── schemas/
+│   │   │   └── notification_schema.py    # Pydantic request & response validation schemas
+│   │   ├── notifications/                # OOP Inheritance Class Hierarchy
+│   │   │   ├── base_notification.py      # BaseNotification parent class
+│   │   │   ├── email_notification.py     # EmailNotification subclass
+│   │   │   ├── sms_notification.py       # SMSNotification subclass
+│   │   │   ├── whatsapp_notification.py  # WhatsAppNotification subclass
+│   │   │   └── push_notification.py      # PushNotification subclass
+│   │   ├── services/
+│   │   │   └── notification_service.py   # Service layer coordinating notification dispatch
+│   │   ├── routes/
+│   │   │   ├── user_routes.py            # User endpoints (/api/v1/users)
+│   │   │   └── notification_routes.py    # Notification & stats endpoints (/api/v1/notifications)
+│   │   ├── main.py                       # FastAPI application assembly & router mounting
+│   │   └── __init__.py
+│   ├── .env.example                      # Backend environment variable template
+│   ├── .gitignore                        # Backend Git ignore rules
+│   ├── requirements.txt                  # Python dependencies (fastapi, pydantic, uvicorn)
+│   ├── run.py                            # Local Uvicorn runner script
+│   └── README.md                         # Dedicated backend documentation
+│
+├── frontend/                             # Next.js Application (App Router, TypeScript)
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── page.tsx                  # Page 1: Dashboard (KPI cards, searchable directory, logs)
+│   │   │   ├── compose/
+│   │   │   │   └── page.tsx              # Page 2: Notification composer & delivery receipts
+│   │   │   ├── layout.tsx                # Application shell with metadata and favicon linking
+│   │   │   ├── globals.css               # Design tokens & Tailwind utilities
+│   │   │   ├── favicon.ico               # Multi-resolution project favicon
+│   │   │   └── icon.png                  # Project icon asset
+│   │   ├── components/                   # Reusable UI components
+│   │   │   ├── DashboardLayout.tsx       # Responsive layout shell with mobile drawer
+│   │   │   ├── Sidebar.tsx               # Primary 2-page navigation sidebar
+│   │   │   ├── Header.tsx                # Page header with mobile menu trigger and actions
+│   │   │   ├── StatusBadge.tsx           # Delivery status badge (Delivered, Failed, Partial)
+│   │   │   ├── ChannelIcon.tsx           # Lucide channel icons (Email, SMS, WhatsApp, Push)
+│   │   │   ├── StatCard.tsx              # Metric KPI display card
+│   │   │   ├── ConfirmationDialog.tsx    # Modal confirmation dialog
+│   │   │   └── DeliveryResultTable.tsx   # Per-recipient delivery receipts breakdown
+│   │   ├── lib/
+│   │   │   └── api.ts                    # Centralized typed fetch client for FastAPI
+│   │   └── types/
+│   │       └── index.ts                  # Shared TypeScript interfaces
+│   ├── public/                           # Static assets (favicon.ico, icon.png)
+│   ├── .env.example                      # Frontend environment variable template
+│   ├── .gitignore                        # Frontend Git ignore rules
+│   ├── package.json                      # Next.js dependencies and scripts
+│   ├── tsconfig.json                     # TypeScript compiler configuration
+│   ├── tailwind.config.ts                # Tailwind CSS theme and breakpoints
+│   └── next.config.mjs                   # Next.js build configuration
+│
+├── .gitignore                            # Root monorepo Git exclusion rules
+└── README.md                             # Main project documentation
+```
 
 ---
 
-### Page Walkthrough
+## 6. REST API Reference
 
-#### Page 1: Dashboard (`/`)
-[Source: `frontend/src/app/page.tsx`](file:///d:/webDev/python/admin-notification/frontend/src/app/page.tsx)
-- **4 Compact KPI Cards:**
-  - **Total Users:** Count of registered demo recipients (14 users).
-  - **Notifications:** Count of notification batches processed in memory.
-  - **Successful Deliveries:** Successful simulated dispatches.
-  - **Failed Deliveries:** Failures due to missing channel credentials.
-- **Searchable Users Table:**
-  - Real-time search filter matching name, email, or phone.
-  - Checkbox on each row with a **Select All** header checkbox.
-  - Columns: Checkbox, User Name, Email, Phone, and Available Channels (Email, SMS, WhatsApp, Push).
-  - Dynamic **"Compose Notification"** button: Automatically updates to `"Compose for Selected (X)"` when users are selected and passes selected IDs to Page 2 via query params (`/compose?selected=1,2,3`).
-- **Recent Notifications Log:**
-  - Positioned directly below the user table.
-  - Summarizes recent dispatches with Batch ID, Title, Channel, Recipients, Success/Fail ratio, Status badge, Timestamp, and a **"View"** action to inspect individual recipient results.
+All endpoints are prefixed with `/api/v1`.
 
-#### Page 2: Compose Notification (`/compose`)
-[Source: `frontend/src/app/compose/page.tsx`](file:///d:/webDev/python/admin-notification/frontend/src/app/compose/page.tsx)
-- **Focused Composition Form:**
-  - Notification Title input & Message Body textarea with character counters.
-  - 4 Selectable channel cards: **Email**, **SMS**, **WhatsApp**, and **Push**.
-  - Recipient audience toggle: **"All Users"** or **"Selected Users"** (pre-populated with users chosen from the Dashboard).
-  - Dynamic recipient count summary before sending.
-  - High-contrast **"Send Notification"** action button.
-- **On-Page Simulated Delivery Results:**
-  - Appears immediately upon receiving the FastAPI response on the same page.
-  - **Simulated Notice:** Explicitly reminds the administrator that messages are simulated via Python OOP polymorphism and no real external telecom/SMTP APIs are contacted.
-  - Summary metric strip: **Total Recipients**, **Successful**, and **Failed**.
-  - **Per-Recipient Outcome Table:** Columns for Recipient Name, Channel, Delivery Status Badge (Delivered vs. Failed), and the exact execution message or failure reason returned by the backend.
+### Users Endpoints
+
+#### `GET /api/v1/users`
+Returns all 14 sample recipients and their available channels.
+
+- **Response:** `200 OK`
+```json
+[
+  {
+    "id": 1,
+    "name": "Rahim Ahmed",
+    "email": "rahim@example.com",
+    "phone": "+8801711111111",
+    "whatsapp": "+8801711111111",
+    "push_token": "device-token-001",
+    "available_channels": ["email", "sms", "whatsapp", "push"]
+  }
+]
+```
+
+#### `GET /api/v1/users/{user_id}`
+Returns details for a single recipient.
+
+- **Response:** `200 OK` or `404 Not Found`
 
 ---
 
-## 5. REST API Reference
+### Dashboard & Notifications Endpoints
 
-The backend exposes RESTful endpoints mounted under `/api/v1`:
+#### `GET /api/v1/dashboard/stats`
+Returns aggregated KPI counts and recent activity batches.
 
-| Method | Endpoint | Description | Status Code |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/v1/health` | Healthcheck and service metadata | `200 OK` |
-| `GET` | `/api/v1/users` | List all 14 sample recipients with available channel tags | `200 OK` |
-| `GET` | `/api/v1/users/{user_id}` | Retrieve details for a specific user | `200 OK` / `404 Not Found` |
-| `GET` | `/api/v1/dashboard/stats` | Aggregated dashboard statistics and recent activity | `200 OK` |
-| `POST` | `/api/v1/notifications/send` | Dispatch a notification batch to all or selected users | `201 Created` / `400 Bad Request` |
-| `GET` | `/api/v1/notifications` | List notification history batches | `200 OK` |
-| `GET` | `/api/v1/notifications/{id}` | Full notification batch details with per-user results | `200 OK` / `404 Not Found` |
-
-### Example Request (`POST /api/v1/notifications/send`)
+- **Response:** `200 OK`
 ```json
 {
-  "title": "Scheduled Maintenance Notice",
-  "message": "System updates will begin tonight at 02:00 UTC.",
-  "channel": "whatsapp",
-  "recipient_type": "selected",
-  "user_ids": [1, 2, 3]
+  "total_users": 14,
+  "total_notifications": 3,
+  "successful_deliveries": 38,
+  "failed_deliveries": 4,
+  "recent_activity": [
+    {
+      "notification_id": "ntf-a1b2c3",
+      "title": "System Update",
+      "channel": "email",
+      "total_recipients": 14,
+      "successful": 13,
+      "failed": 1,
+      "status": "partial",
+      "created_at": "2026-11-28T16:00:00"
+    }
+  ]
 }
 ```
 
-### Example Response (`201 Created`)
+#### `POST /api/v1/notifications/send`
+Dispatches a simulated notification batch.
+
+- **Request Body:**
 ```json
 {
-  "notification_id": "ntf-4a7228",
-  "title": "Scheduled Maintenance Notice",
-  "message": "System updates will begin tonight at 02:00 UTC.",
+  "title": "Server Maintenance Alert",
+  "message": "Routine maintenance begins at 02:00 UTC.",
+  "channel": "email",
+  "recipient_type": "all",
+  "user_ids": []
+}
+```
+
+- **Targeted Selection Request Body:**
+```json
+{
+  "title": "Direct Notification",
+  "message": "Please review your pending security settings.",
   "channel": "whatsapp",
+  "recipient_type": "selected",
+  "user_ids": [1, 2, 5]
+}
+```
+
+- **Response:** `201 Created`
+```json
+{
+  "notification_id": "ntf-e4f5g6",
+  "title": "Direct Notification",
+  "message": "Please review your pending security settings.",
+  "channel": "whatsapp",
+  "recipient_type": "selected",
   "total_recipients": 3,
   "successful": 2,
   "failed": 1,
   "status": "partial",
-  "created_at": "2026-11-28T15:11:29.123456",
+  "created_at": "2026-11-28T16:05:00",
   "results": [
     {
       "user_id": 1,
       "user_name": "Rahim Ahmed",
       "status": "delivered",
-      "message": "Simulated WhatsApp message successful to +8801712345678."
+      "message": "Simulated WhatsApp message successful to +8801711111111."
     },
     {
       "user_id": 2,
       "user_name": "Karim Chowdhury",
       "status": "failed",
       "message": "Recipient does not have a registered WhatsApp number."
-    },
-    {
-      "user_id": 3,
-      "user_name": "Sara Khan",
-      "status": "delivered",
-      "message": "Simulated WhatsApp message successful to +8801912345678."
     }
   ]
 }
 ```
 
+#### `GET /api/v1/notifications`
+Returns a list of all historical notification batches stored in memory during the current session.
+
+#### `GET /api/v1/notifications/{notification_id}`
+Returns details and per-recipient results for a specific batch.
+
 ---
 
-## 6. Environment Configuration & Hosting Readiness
+## 7. Environment Configuration
 
-Both applications can be run locally or deployed independently to cloud hosts (e.g., Next.js on Vercel/Netlify and FastAPI on Render/Railway/Fly.io/Docker).
+The frontend and backend maintain separate environment files because they run in decoupled runtime environments and are deployed independently.
 
-### Environment Files
-
-#### 1. Frontend Configuration: [`frontend/.env.example`](file:///d:/webDev/python/admin-notification/frontend/.env.example)
+### Backend (`backend/.env.example`)
 ```env
-# Backend API base URL (must include version path /api/v1)
-# Local development default:
-NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
-
-# Remote production placeholder example:
-# NEXT_PUBLIC_API_URL=https://your-backend-domain.com/api/v1
-```
-
-#### 2. Backend Configuration: [`backend/.env.example`](file:///d:/webDev/python/admin-notification/backend/.env.example)
-```env
-# Application Environment (development | production)
 APP_ENV=development
-
-# Server Network Binding (0.0.0.0 binds to all network interfaces for container/cloud hosting)
 HOST=0.0.0.0
 PORT=8000
-
-# Allowed Frontend URL for CORS configuration
-# Local development default:
 FRONTEND_URL=http://localhost:3000
-
-# Remote production placeholder example:
-# FRONTEND_URL=https://your-frontend-domain.com
 ```
+- `APP_ENV`: Application environment mode (`development` or `production`).
+- `HOST`: Server interface binding. `0.0.0.0` allows access inside containers or cloud platforms.
+- `PORT`: Port on which FastAPI / Uvicorn listens.
+- `FRONTEND_URL`: Allowed origin for CORS headers. In production, replace `http://localhost:3000` with your deployed frontend URL (e.g. `https://your-frontend-domain.com`).
 
-### Git Security & Ignore Rules
-- All active environment files (`.env`, `.env.local`, `.env.production`) are excluded by `.gitignore`.
-- Template files (`.env.example`) are explicitly preserved so team members have reference configurations.
-- Dependencies (`node_modules/`), build caches (`.next/`), and Python artifacts (`__pycache__/`) are excluded.
+### Frontend (`frontend/.env.example`)
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+```
+- `NEXT_PUBLIC_API_URL`: The base URL consumed by the Next.js client for backend requests. In production, replace `http://localhost:8000/api/v1` with your remote backend URL (e.g. `https://your-backend-domain.com/api/v1`).
 
 ---
 
-## 7. Installation & Quickstart
+## 8. Installation & Local Development Setup
 
 ### Prerequisites
-- **Python 3.10+** (tested on Python 3.14)
-- **Node.js 18+** & **npm**
+- **Python:** 3.10 or higher
+- **Node.js:** 18.x or higher
+- **npm:** 9.x or higher
 
 ---
 
@@ -364,16 +470,32 @@ FRONTEND_URL=http://localhost:3000
    ```bash
    cd backend
    ```
-2. Install Python dependencies:
+2. Create and activate a Python virtual environment:
+   ```bash
+   # On macOS/Linux:
+   python -m venv venv
+   source venv/bin/activate
+
+   # On Windows (PowerShell):
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
+   ```
+3. Copy the environment configuration:
+   ```bash
+   cp .env.example .env
+   ```
+4. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-3. Start the FastAPI development server:
+5. Start the backend server:
    ```bash
    python run.py
+   # Or using uvicorn directly:
+   # uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
    ```
-   - Server running at: **`http://127.0.0.1:8000`**
-   - Interactive Swagger API Documentation: **`http://127.0.0.1:8000/docs`**
+   - API is running at: **`http://localhost:8000`**
+   - Interactive Swagger API docs: **`http://localhost:8000/docs`**
 
 ---
 
@@ -383,11 +505,11 @@ FRONTEND_URL=http://localhost:3000
    ```bash
    cd frontend
    ```
-2. Create your local environment file:
+2. Copy the environment configuration:
    ```bash
    cp .env.example .env.local
    ```
-3. Install frontend dependencies:
+3. Install dependencies:
    ```bash
    npm install
    ```
@@ -395,46 +517,26 @@ FRONTEND_URL=http://localhost:3000
    ```bash
    npm run dev
    ```
-   - Application running at: **`http://localhost:3000`**
+   - Admin dashboard is running at: **`http://localhost:3000`**
 
 ---
 
-### Step 3: Production Build & Startup Commands
+## 9. Verification & Testing Workflow
 
-#### Backend (Cloud Container / Production VPS)
-```bash
-cd backend
-pip install -r requirements.txt
-uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}
-```
-
-#### Frontend (Node Production Server)
-```bash
-cd frontend
-npm run build
-npm start
-```
-
----
-
-## 8. Verification & Demonstration Workflow
-
-To demonstrate the OOP inheritance and polymorphic delivery engine:
+To observe how inheritance and overridden validation work in practice:
 
 1. **Open the Dashboard (`http://localhost:3000`):**
-   - Observe the 4 KPI cards and recipient table.
-2. **Review Channel Credentials in Directory:**
-   - Notice that **Karim Chowdhury** has Email, Phone, and Push, but *no WhatsApp*.
-   - **Sara Khan** has Email and WhatsApp, but *no SMS* and *no Push Token*.
-3. **Select Recipients & Compose:**
-   - Select Karim Chowdhury and Sara Khan using the table checkboxes.
+   - Review the recipient table. Notice that **Rahim Ahmed** has all channels configured, while **Karim Chowdhury** has no WhatsApp number and **Sara Khan** has no SMS number or Push token.
+2. **Select Target Recipients:**
+   - Select Karim Chowdhury (#2) and Sara Khan (#3) using the checkboxes.
    - Click **"Compose for Selected (2)"**.
-4. **Trigger Simulated Delivery (`/compose`):**
-   - Choose **WhatsApp** as the delivery channel.
-   - Enter title: `System Upgrade`.
-   - Enter message: `All servers will be upgraded in 10 minutes.`
+3. **Dispatch a WhatsApp Notification:**
+   - On the Compose page, select **WhatsApp**.
+   - Enter a title: `Upgrade Notice`.
+   - Enter a message: `System will restart in 5 minutes.`
    - Click **Send Notification**.
-5. **Inspect Polymorphic Results on Page:**
-   - The results table renders immediately on the same page.
-   - **Sara Khan** returns **Delivered** (WhatsApp credentials verified).
-   - **Karim Chowdhury** returns **Failed** with the backend message: `"Recipient does not have a registered WhatsApp number."`
+4. **Inspect the Inherited Execution Receipt:**
+   - The results render immediately on page:
+     - **Sara Khan:** Returns **Delivered** (WhatsApp credentials verified).
+     - **Karim Chowdhury:** Returns **Failed** with the overridden message: `"Recipient does not have a registered WhatsApp number."`
+   - Both results share the exact same format generated by the inherited `get_result()` method from `BaseNotification`.
