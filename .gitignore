@@ -1,0 +1,29 @@
+# Environment files (exclude active env files, preserve example templates across subdirectories)
+.env
+.env.local
+.env.development
+.env.production
+.env.*
+!.env.example
+!*/.env.example
+
+# Next.js / Node
+node_modules/
+.next/
+out/
+build/
+dist/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# System
+.DS_Store
+Thumbs.db
